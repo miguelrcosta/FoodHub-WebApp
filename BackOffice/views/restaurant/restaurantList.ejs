@@ -1,0 +1,71 @@
+<%- include('../partials/header') %>
+
+<div class="container mt-4 text-center mt-5">
+  <h1 class="mb-4 text-center" style="color: #2c3e50;">Restaurantes Registados</h1>
+
+  <form method="GET" class="row g-3 mb-4 align-items-end">
+    <div class="col-md-2">
+      <input type="text" class="form-control" name="name" placeholder="Nome" value="<%= filtros?.name || '' %>">
+    </div>
+    <div class="col-md-2">
+      <select name="category" class="form-select">
+        <option value="">Categoria</option>
+        <% categorias.forEach(cat => { %>
+          <option value="<%= cat %>" <%= filtros?.category === cat ? 'selected' : '' %>><%= cat %></option>
+        <% }) %>
+      </select>
+    </div>
+    <div class="col-md-2">
+      <input type="text" class="form-control" name="location" placeholder="Localização" value="<%= filtros?.location || '' %>">
+    </div>
+    <div class="col-md-2">
+      <input type="number" name="min" class="form-control" step="0.01" placeholder="Preço mín" value="<%= filtros?.min || '' %>">
+    </div>
+    <div class="col-md-2">
+      <input type="number" name="max" class="form-control" step="0.01" placeholder="Preço máx" value="<%= filtros?.max || '' %>">
+    </div>
+    <div class="col-md-1 d-grid">
+      <button type="submit" class="btn btn-primary">Aplicar</button>
+    </div>
+    <div class="col-md-1 d-grid">
+      <a href="/restaurants/list" class="btn btn-secondary">Limpar</a>
+    </div>
+  </form>
+
+  <div class="table-responsive">
+    <table class="table table-striped table-hover mx-auto" style="max-width: 95%;">
+      <thead class="table-dark text-center">
+        <tr>
+          <th>#</th>
+          <th>Nome</th>
+          <th>Localização</th>
+          <th>Nº de pratos</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody class="text-center">
+        <% restaurantes.forEach((rest, index) => { %>
+          <tr>
+            <td><%= index + 1 %></td>
+            <td><%= rest.name %></td>
+            <td><%= rest.location || '-' %></td>
+            <td><%= rest.menu.length %></td>
+            <td>
+              <% if (session && session.user && rest.createdBy && rest.createdBy.toString() === session.user._id.toString()) { %>
+                <a href="/restaurants/<%= rest._id %>/manage" class="btn btn-sm btn-outline-primary me-1">Gerir</a>
+                <a href="/restaurants/<%= rest._id %>/edit" class="btn btn-sm btn-outline-warning me-1">Editar</a>
+                <form method="POST" action="/restaurants/<%= rest._id %>/delete" style="display:inline;" onsubmit="return confirm('Tem a certeza que quer eliminar este restaurante?');">
+                  <button type="submit" class="btn btn-sm btn-outline-danger">Remover</button>
+                </form>
+              <% } else { %>
+                <a href="/restaurants/<%= rest._id %>/menu" class="btn btn-sm btn-outline-info">Ver Pratos</a>
+              <% } %>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

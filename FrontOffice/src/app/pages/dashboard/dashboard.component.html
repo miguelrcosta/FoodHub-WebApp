@@ -1,0 +1,46 @@
+<div class="container mt-5">
+  <h1 class="text-center mb-4">📊 Painel de Administração</h1>
+
+  <div *ngIf="stats">
+    <div class="row text-center mb-4">
+      <div class="col-md-4">
+        <div class="card shadow-sm p-3">
+          <h5>Total de Utilizadores</h5>
+          <p class="display-6">{{ stats.totalUsers }}</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card shadow-sm p-3">
+          <h5>Total de Restaurantes</h5>
+          <p class="display-6">{{ stats.totalRestaurants }}</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card shadow-sm p-3">
+          <h5>Total de Pratos</h5>
+          <p class="display-6">{{ stats.totalDishes }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card p-4 shadow-sm mb-5">
+      <h4 class="text-center mb-4">Distribuição Geral</h4>
+      <canvas id="adminChart" class="w-100" style="max-height: 400px;"></canvas>
+    </div>
+
+    <div class="card mt-5 p-4 shadow-sm">
+      <h4 class="text-center mb-4">Top Criadores de Restaurantes</h4>
+      <canvas id="topCreatorsChart" class="w-100" style="max-height: 400px;"></canvas>
+    </div>
+
+    <div class="card mt-5 p-4 shadow-sm">
+      <h4 class="text-center mb-4">Restaurantes com Mais Pratos</h4>
+      <canvas id="topRestaurantDishesChart" class="w-100" style="max-height: 400px;"></canvas>
+    </div>
+
+    <div class="card mt-5 p-4 shadow-sm">
+      <h4 class="text-center mb-4">Restaurantes Mais Caros (Média dos Pratos)</h4>
+      <canvas id="expensiveRestaurantsChart" class="w-100" style="max-height: 400px;"></canvas>
+    </div>
+  </div>
+</div>

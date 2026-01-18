@@ -1,0 +1,59 @@
+<%- include('../partials/header') %>
+
+<div class="card mb-4 shadow-sm">
+  <% if (restaurante.image) { %>
+    <img src="/images/restaurantes/<%= restaurante.image %>" 
+         alt="<%= restaurante.name %>" 
+         class="card-img-top" 
+         style="height: 300px; object-fit: cover;">
+  <% } %>
+  <div class="card-body text-center">
+    <h2 class="card-title"><%= restaurante.name %></h2>
+    <p class="card-text"><strong>Localização:</strong> <%= restaurante.location %></p>
+    <!-- <p>
+      <strong>Estado:</strong> 
+      <% if (restaurante.status === 'validado') { %>
+        <span class="badge bg-success">Validado</span>
+      <% } else if (restaurante.status === 'pendente') { %>
+        <span class="badge bg-warning text-dark">Pendente</span>
+      <% } else { %>
+        <span class="badge bg-danger">Recusado</span>
+      <% } %>
+    </p> -->
+  </div>
+</div>
+
+<div class="container mt-5">
+  <h2>Pratos de <%= restaurante.name %></h2>
+
+  <% if (msg) { %>
+    <div class="alert alert-warning mt-4"><%= msg %></div>
+  <% } else { %>
+    <div class="row mt-4">
+      <% menu.forEach((prato, i) => { %>
+        <div class="col-md-6 mb-4">
+          <div class="card h-100">
+            <% if (prato.image) { %>
+              <img src="/images/pratos/<%= prato.image %>" 
+                alt="<%= prato.name %>" 
+                class="card-img-top" 
+                style="height: 250px; width: 100%; object-fit: cover;">
+            <% } %>
+            <div class="card-body">
+              <h5 class="card-title"><%= prato.name %></h5>
+              <p class="card-text"><%= prato.description %></p>
+              <p><strong>Categoria:</strong> <%= prato.category %></p>
+              <p><strong>Preço:</strong> €<%= prato.price?.meia?.toFixed(2) %> (Meia) | €<%= prato.price?.inteira?.toFixed(2) %> (Inteira)</p>
+              <p><strong>Informação Nutricional:</strong> <%= prato.nutrition %></p>
+            </div>            
+          </div>
+        </div>
+      <% }) %>      
+    </div>
+  <% } %>
+
+  <a href="/restaurants/list" class="btn btn-secondary mt-3">← Voltar à lista</a>
+  <div style="padding-top: 100px;"></div>
+</div>
+
+<%- include('../partials/footer') %>

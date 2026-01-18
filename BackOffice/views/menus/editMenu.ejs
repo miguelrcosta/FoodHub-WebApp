@@ -1,0 +1,101 @@
+<%- include('../partials/header') %>
+
+<div class="container mt-5">
+  <h1 class="text-center mb-4">Editar Prato</h1>
+
+  <form action="/restaurants/<%= restauranteId %>/edit-menu/<%= pratoIndex %>" method="POST" enctype="multipart/form-data" class="card p-4 shadow-sm mx-auto" style="max-width: 700px;" id="editForm">
+
+    <div class="mb-3">
+      <label class="form-label">Nome do prato</label>
+      <input type="text" class="form-control" id="name" name="name" value="<%= prato.name %>" pattern="[A-Za-zÀ-ÿ\s]+" required title="Só letras e espaços.">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Categoria</label>
+      <select class="form-select" name="category" id="category" required>
+        <option value="">Escolhe uma categoria</option>
+        <% categories.forEach(cat => { %>
+          <option value="<%= cat.name %>" <%= prato.category === cat.name ? 'selected' : '' %>><%= cat.name %></option>
+        <% }) %>
+      </select>      
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Descrição</label>
+      <textarea class="form-control" name="description" rows="3" required><%= prato.description %></textarea>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Imagem atual:</label><br>
+      <% if (prato.image) { %>
+        <img src="/images/pratos/<%= prato.image %>" alt="<%= prato.name %>" class="img-thumbnail" width="120">
+      <% } else { %>
+        <span class="text-muted">Sem imagem</span>
+      <% } %>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Alterar imagem</label>
+      <input type="file" name="image" class="form-control" accept="image/*">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Informação Nutricional </label>
+      <textarea class="form-control" name="infoNutricional" rows="3"><%= prato.nutrition %></textarea>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Preços (€)</label>
+      <div class="input-group mb-2">
+        <span class="input-group-text">Meia Dose</span>
+        <input type="number" step="0.01" name="meia" id="priceMeia" class="form-control" min="0" value="<%= prato.price?.meia || '' %>" required>
+      </div>
+      <div class="input-group">
+        <span class="input-group-text">1 Dose</span>
+        <input type="number" step="0.01" name="inteira" id="priceInteira" class="form-control" min="0" value="<%= prato.price?.inteira || '' %>" required>
+      </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary w-100">Guardar Alterações</button>
+  </form>
+
+  <div class="text-center mt-3 mb-5">
+    <a href="/restaurants/<%= restauranteId %>/manage" class="text-decoration-none">← Voltar</a>
+  </div>
+</div>
+
+<script>
+  document.getElementById('editForm').addEventListener('submit', function (e) {
+    const nome = document.getElementById('name').value.trim();
+    const categoria = document.getElementById('category').value.trim();
+    const meia = parseFloat(document.getElementById('priceMeia').value);
+    const inteira = parseFloat(document.getElementById('priceInteira').value);
+    const nutritionText = document.getElementById('nutrition').value.trim();
+
+    if (/[^A-Za-zÀ-ÿ\s]/.test(nome)) {
+      e.preventDefault();
+      alert('O nome do prato só pode conter letras e espaços.');
+      return;
+    }
+
+    if (/[^A-Za-zÀ-ÿ\s]/.test(categoria)) {
+      e.preventDefault();
+      alert('A categoria só pode conter letras e espaços.');
+      return;
+    }
+
+    if (!nutritionText) {
+      e.preventDefault();
+      alert('Por favor preenche a informação nutricional.');
+      return;
+    }
+
+    if (isNaN(meia) || isNaN(inteira) || meia < 0 || inteira < 0 || meia > inteira) {
+      e.preventDefault();
+      alert('Corrige os preços inseridos: sem negativos e meia dose menor ou igual à inteira.');
+      return;
+    }
+  });
+</script>
+
+<%- include('../partials/footer') %>
